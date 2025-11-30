@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Application for Employment - Crowne Human Resources International Inc.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #222;
+      background-color: #f4f5f7;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      background: #fff;
+      max-width: 900px;
+      width: 100%;
+      padding: 16px 16px 32px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    /* Sticky top bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fff;
+      padding: 10px 8px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .top-progress {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #0052cc;
+      white-space: nowrap;
+    }
+
+    header {
+      text-align: center;
+      margin: 12px 0 8px;
+    }
+
+    header h1 {
+      font-size: 1.1rem;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    header p {
+      margin: 2px 0;
+      font-size: 0.9rem;
+    }
+
+    .divider {
+      border-top: 1px dotted #ccc;
+      margin: 10px 0 10px;
+    }
+
+    h2 {
+      font-size: 1rem;
+      margin: 10px 0 6px;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      margin: 12px 0 6px;
+    }
+
+    h4 {
+      font-size: 0.9rem;
+      margin: 8px 0 4px;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    form {
+      font-size: 0.9rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .field {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+
+    .field.half {
+      flex: 1 1 calc(50% - 4px);
+    }
+
+    .field.third {
+      flex: 1 1 calc(33.33% - 6px);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 2px;
+      font-weight: 500;
+    }
+
+    label span.sub {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font: inherit;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .radio-row label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 400;
+    }
+
+    .section-box {
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .disclosure-text {
+      font-size: 0.8rem;
+      color: #444;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    /* Multi-step form */
+    .form-step {
+      display: none;
+    }
+
+    .form-step.active {
+      display: block;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      gap: 8px;
+    }
+
+    .save-btn-container {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    button.next-btn,
+    button.prev-btn,
+    button.save-btn,
+    button[type="submit"] {
+      background: #0052cc;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 110px;
+    }
+
+    button.prev-btn {
+      background: #666;
+    }
+
+    button.save-btn {
+      background: #00875a;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .step-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-caption {
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 32px;
+      }
+      .page {
+        padding: 20px 24px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Sticky Header -->
+    <div class="top-bar">
+      <div class="top-title">Crowne HR – Application for Employment</div>
+      <div class="top-progress" id="topProgress">Step 1 of 8</div>
+    </div>
+
+    <!-- Full header ONLY on page 1 -->
+    <header id="fullHeader">
+      <h1>Crowne Human Resources International Inc.</h1>
+      <p>542 Dartmouth Dr • Placentia, CA 92870</p>
+      <p>Phone: (562) 822-5398</p>
+    </header>
+
+    <div class="divider"></div>
+
+    <h2>APPLICATION FOR EMPLOYMENT 1</h2>
+
+    <form id="applicationForm" 
+          method="POST" 
+          action="https://script.google.com/macros/s/AKfycbwbVfhhX9TicQNyKp1zUDQ7wJrgvvbUYyV6c2HLPKYxTidhsKyxSnVwylSfIw6Vw1hx/exec">
+      <!-- Hidden fields -->
+      <input type="hidden" name="mode" />
+      <input type="hidden" name="resumeToken" />
+      <input type="hidden" name="currentStep" />
+
+      <!-- STEP 1 -->
+      <div class="form-step active">
+        <div class="step-title">Step 1 of 8 – Personal Data</div>
+
+        <div class="section-box">
+          <div class="field-group">
+            <div class="field">
+              <label for="todayDate">Today's Date</label>
+              <input type="date" id="todayDate" name="todayDate" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.third">
+              <label for="lastName">Name <span class="sub">(Last)</span></label>
+              <input type="text" id="lastName" name="lastName" />
+            </div>
+            <div class="field.third">
+              <label for="firstName"><span class="sub">First</span></label>
+              <input type="text" id="firstName" name="firstName" />
+            </div>
+            <div class="field.third">
+              <label for="middleName"><span class="sub">Middle</span></label>
+              <input type="text" id="middleName" name="middleName" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" />
+            </div>
+            <div class="field.half">
+              <label for="mobilePhone">Mobile Phone</label>
+              <input type="tel" id="mobilePhone" name="mobilePhone" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="homePhone">Home Phone</label>
+              <input type="tel" id="homePhone" name="homePhone" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="currentAddressStreet">Current Address – Street</label>
+              <input type="text" id="currentAddressStreet" name="currentAddressStreet" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.third">
+              <label for="currentAddressCity">City</label>
+              <input type="text" id="currentAddressCity" name="currentAddressCity" />
+            </div>
+            <div class="field.third">
+              <label for="currentAddressState">State</label>
+              <input type="text" id="currentAddressState" name="currentAddressState" />
+            </div>
+            <div class="field.third">
+              <label for="currentAddressZip">Zip</label>
+              <input type="text" id="currentAddressZip" name="currentAddressZip" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="previousAddressStreet">Previous Address – Street</label>
+              <input type="text" id="previousAddressStreet" name="previousAddressStreet" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.third">
+              <label for="previousAddressCity">City</label>
+              <input type="text" id="previousAddressCity" name="previousAddressCity" />
+            </div>
+            <div class="field.third">
+              <label for="previousAddressState">State</label>
+              <input type="text" id="previousAddressState" name="previousAddressState" />
+            </div>
+            <div class="field.third">
+              <label for="previousAddressZip">Zip</label>
+              <input type="text" id="previousAddressZip" name="previousAddressZip" />
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <span></span>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+
+        <div class="save-btn-container">
+          <button type="button" class="save-btn" id="saveBtn1" style="display:none;">Save & Continue Later</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-step">
+        <div class="step-title">Step 2 of 8 – Education</div>
+
+        <div class="section-box">
+          <h4>Education 1</h4>
+          <div class="field-group">
+            <div class="field.third">
+              <label for="edu1Date">Date</label>
+              <input type="text" id="edu1Date" name="edu1Date" />
+            </div>
+            <div class="field.third">
+              <label for="edu1School">School Location</label>
+              <input type="text" id="edu1School" name="edu1School" />
+            </div>
+            <div class="field.third">
+              <label for="edu1Degree">Degree/Diploma</label>
+              <input type="text" id="edu1Degree" name="edu1Degree" />
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="edu1Course">Course of Study</label>
+              <input type="text" id="edu1Course" name="edu1Course" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h4>Education 2</h4>
+          <div class="field-group">
+            <div class="field.third">
+              <label for="edu2Date">Date</label>
+              <input type="text" id="edu2Date" name="edu2Date" />
+            </div>
+            <div class="field.third">
+              <label for="edu2School">School Location</label>
+              <input type="text" id="edu2School" name="edu2School" />
+            </div>
+            <div class="field.third">
+              <label for="edu2Degree">Degree/Diploma</label>
+              <input type="text" id="edu2Degree" name="edu2Degree" />
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="edu2Course">Course of Study</label>
+              <input type="text" id="edu2Course" name="edu2Course" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h4>Education 3</h4>
+          <div class="field-group">
+            <div class="field.third">
+              <label for="edu3Date">Date</label>
+              <input type="text" id="edu3Date" name="edu3Date" />
+            </div>
+            <div class="field.third">
+              <label for="edu3School">School Location</label>
+              <input type="text" id="edu3School" name="edu3School" />
+            </div>
+            <div class="field.third">
+              <label for="edu3Degree">Degree/Diploma</label>
+              <input type="text" id="edu3Degree" name="edu3Degree" />
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="edu3Course">Course of Study</label>
+              <input type="text" id="edu3Course" name="edu3Course" />
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="prev-btn">Back</button>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+
+        <div class="save-btn-container">
+          <button type="button" class="save-btn" id="saveBtn2" style="display:none;">Save & Continue Later</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-step">
+        <div class="step-title">Step 3 of 8 – Licenses / Certifications</div>
+
+        <div class="section-box">
+          <h4>License 1</h4>
+          <div class="field-group">
+            <div class="field.half">
+              <label for="lic1Type">License Type</label>
+              <input type="text" id="lic1Type" name="lic1Type" />
+            </div>
+            <div class="field.half">
+              <label for="lic1Number">License #</label>
+              <input type="text" id="lic1Number" name="lic1Number" />
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field.half">
+              <label for="lic1State">State</label>
+              <input type="text" id="lic1State" name="lic1State" />
+            </div>
+            <div class="field.half">
+              <label for="lic1Expiration">Expiration</label>
+              <input type="text" id="lic1Expiration" name="lic1Expiration" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h4>License 2</h4>
+          <div class="field-group">
+            <div class="field.half">
+              <label for="lic2Type">License Type</label>
+              <input type="text" id="lic2Type" name="lic2Type" />
+            </div>
+            <div class="field.half">
+              <label for="lic2Number">License #</label>
+              <input type="text" id="lic2Number" name="lic2Number" />
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field.half">
+              <label for="lic2State">State</label>
+              <input type="text" id="lic2State" name="lic2State" />
+            </div>
+            <div class="field.half">
+              <label for="lic2Expiration">Expiration</label>
+              <input type="text" id="lic2Expiration" name="lic2Expiration" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h4>License 3</h4>
+          <div class="field-group">
+            <div class="field.half">
+              <label for="lic3Type">License Type</label>
+              <input type="text" id="lic3Type" name="lic3Type" />
+            </div>
+            <div class="field.half">
+              <label for="lic3Number">License #</label>
+              <input type="text" id="lic3Number" name="lic3Number" />
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field.half">
+              <label for="lic3State">State</label>
+              <input type="text" id="lic3State" name="lic3State" />
+            </div>
+            <div class="field.half">
+              <label for="lic3Expiration">Expiration</label>
+              <input type="text" id="lic3Expiration" name="lic3Expiration" />
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="prev-btn">Back</button>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+
+        <div class="save-btn-container">
+          <button type="button" class="save-btn" id="saveBtn3" style="display:none;">Save & Continue Later</button>
+        </div>
+      </div>
+
+            <!-- STEP 4 -->
+      <div class="form-step">
+        <div class="step-title">Step 4 of 8 – Work Experience</div>
+
+        <!-- Work 1 -->
+        <div class="section-box">
+          <h4>Work Experience 1</h4>
+          <div class="field-group">
+            <div class="field">
+              <label for="work1Company">Company Name</label>
+              <input type="text" id="work1Company" name="work1Company" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="work1From">From (Date)</label>
+              <input type="text" id="work1From" name="work1From" />
+            </div>
+            <div class="field.half">
+              <label for="work1To">To (Date)</label>
+              <input type="text" id="work1To" name="work1To" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work1Address">Company Address</label>
+              <input type="text" id="work1Address" name="work1Address" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="work1Title">Title</label>
+              <input type="text" id="work1Title" name="work1Title" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="work1Supervisor">Supervisor</label>
+              <input type="text" id="work1Supervisor" name="work1Supervisor" />
+            </div>
+            <div class="field.half">
+              <label for="work1SupervisorPhone">Supervisor Phone</label>
+              <input type="tel" id="work1SupervisorPhone" name="work1SupervisorPhone" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label>May we contact?</label>
+              <div class="radio-row">
+                <label><input type="radio" name="work1MayContact" value="Yes"> Yes</label>
+                <label><input type="radio" name="work1MayContact" value="No"> No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work1Responsibilities">Responsibilities</label>
+              <textarea id="work1Responsibilities" name="work1Responsibilities"></textarea>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work1ReasonLeaving">Reason for Leaving</label>
+              <textarea id="work1ReasonLeaving" name="work1ReasonLeaving"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Work 2 -->
+        <div class="section-box">
+          <h4>Work Experience 2</h4>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work2Company">Company Name</label>
+              <input type="text" id="work2Company" name="work2Company" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="work2From">From (Date)</label>
+              <input type="text" id="work2From" name="work2From" />
+            </div>
+            <div class="field.half">
+              <label for="work2To">To (Date)</label>
+              <input type="text" id="work2To" name="work2To" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work2Address">Company Address</label>
+              <input type="text" id="work2Address" name="work2Address" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="work2Title">Title</label>
+              <input type="text" id="work2Title" name="work2Title" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="work2Supervisor">Supervisor</label>
+              <input type="text" id="work2Supervisor" name="work2Supervisor" />
+            </div>
+            <div class="field.half">
+              <label for="work2SupervisorPhone">Supervisor Phone</label>
+              <input type="tel" id="work2SupervisorPhone" name="work2SupervisorPhone" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label>May we contact?</label>
+              <div class="radio-row">
+                <label><input type="radio" name="work2MayContact" value="Yes"> Yes</label>
+                <label><input type="radio" name="work2MayContact" value="No"> No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work2Responsibilities">Responsibilities</label>
+              <textarea id="work2Responsibilities" name="work2Responsibilities"></textarea>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work2ReasonLeaving">Reason for Leaving</label>
+              <textarea id="work2ReasonLeaving" name="work2ReasonLeaving"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Work 3 -->
+        <div class="section-box">
+          <h4>Work Experience 3</h4>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work3Company">Company Name</label>
+              <input type="text" id="work3Company" name="work3Company" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="work3From">From (Date)</label>
+              <input type="text" id="work3From" name="work3From" />
+            </div>
+            <div class="field.half">
+              <label for="work3To">To (Date)</label>
+              <input type="text" id="work3To" name="work3To" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work3Address">Company Address</label>
+              <input type="text" id="work3Address" name="work3Address" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="work3Title">Title</label>
+              <input type="text" id="work3Title" name="work3Title" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="work3Supervisor">Supervisor</label>
+              <input type="text" id="work3Supervisor" name="work3Supervisor" />
+            </div>
+            <div class="field.half">
+              <label for="work3SupervisorPhone">Supervisor Phone</label>
+              <input type="tel" id="work3SupervisorPhone" name="work3SupervisorPhone" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label>May we contact?</label>
+              <div class="radio-row">
+                <label><input type="radio" name="work3MayContact" value="Yes"> Yes</label>
+                <label><input type="radio" name="work3MayContact" value="No"> No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work3Responsibilities">Responsibilities</label>
+              <textarea id="work3Responsibilities" name="work3Responsibilities"></textarea>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="work3ReasonLeaving">Reason for Leaving</label>
+              <textarea id="work3ReasonLeaving" name="work3ReasonLeaving"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="prev-btn">Back</button>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+
+        <div class="save-btn-container">
+          <button type="button" class="save-btn" id="saveBtn4" style="display:none;">Save & Continue Later</button>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="form-step">
+        <div class="step-title">Step 5 of 8 – References</div>
+
+        <div class="section-box">
+          <h4>Reference 1</h4>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="ref1Name">Name</label>
+              <input type="text" id="ref1Name" name="ref1Name" />
+            </div>
+            <div class="field.half">
+              <label for="ref1Company">Company</label>
+              <input type="text" id="ref1Company" name="ref1Company" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="ref1Title">Title</label>
+              <input type="text" id="ref1Title" name="ref1Title" />
+            </div>
+            <div class="field.half">
+              <label for="ref1Phone">Phone</label>
+              <input type="tel" id="ref1Phone" name="ref1Phone" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h4>Reference 2</h4>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="ref2Name">Name</label>
+              <input type="text" id="ref2Name" name="ref2Name" />
+            </div>
+            <div class="field.half">
+              <label for="ref2Company">Company</label>
+              <input type="text" id="ref2Company" name="ref2Company" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="ref2Title">Title</label>
+              <input type="text" id="ref2Title" name="ref2Title" />
+            </div>
+            <div class="field.half">
+              <label for="ref2Phone">Phone</label>
+              <input type="tel" id="ref2Phone" name="ref2Phone" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h4>Reference 3</h4>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="ref3Name">Name</label>
+              <input type="text" id="ref3Name" name="ref3Name" />
+            </div>
+            <div class="field.half">
+              <label for="ref3Company">Company</label>
+              <input type="text" id="ref3Company" name="ref3Company" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="ref3Title">Title</label>
+              <input type="text" id="ref3Title" name="ref3Title" />
+            </div>
+            <div class="field.half">
+              <label for="ref3Phone">Phone</label>
+              <input type="tel" id="ref3Phone" name="ref3Phone" />
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="prev-btn">Back</button>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+
+        <div class="save-btn-container">
+          <button type="button" class="save-btn" id="saveBtn5" style="display:none;">Save & Continue Later</button>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="form-step">
+        <div class="step-title">Step 6 of 8 – General Information & Languages</div>
+
+        <div class="section-box">
+          <h4>General Information</h4>
+
+          <div class="field-group">
+            <div class="field">
+              <label>Authorized to work in the U.S.?</label>
+              <div class="radio-row">
+                <label><input type="radio" name="authToWork" value="Yes"> Yes</label>
+                <label><input type="radio" name="authToWork" value="No"> No</label>
+              </div>
+            </div>
+          </div>
+
+          <p class="hint">
+            You will be required to provide documentation.
+          </p>
+
+          <div class="field-group">
+            <div class="field">
+              <label>Any criminal convictions?</label>
+              <div class="radio-row">
+                <label><input type="radio" name="convicted" value="Yes"> Yes</label>
+                <label><input type="radio" name="convicted" value="No"> No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="convictionDetails">If yes, details:</label>
+              <textarea id="convictionDetails" name="convictionDetails"></textarea>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label>Can perform tasks without accommodation?</label>
+              <div class="radio-row">
+                <label><input type="radio" name="canPerformWithoutAccommodation" value="Yes"> Yes</label>
+                <label><input type="radio" name="canPerformWithoutAccommodation" value="No"> No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="accommodationDetails">
+                If accommodation needed, explain:
+              </label>
+              <textarea id="accommodationDetails" name="accommodationDetails"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h4>Languages Spoken</h4>
+
+          <div class="field-group">
+            <div class="field.third">
+              <label for="lang1">Language 1</label>
+              <input type="text" id="lang1" name="lang1" />
+            </div>
+            <div class="field.third">
+              <label for="lang2">Language 2</label>
+              <input type="text" id="lang2" name="lang2" />
+            </div>
+            <div class="field.third">
+              <label for="lang3">Language 3</label>
+              <input type="text" id="lang3" name="lang3" />
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="prev-btn">Back</button>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+
+        <div class="save-btn-container">
+          <button type="button" class="save-btn" id="saveBtn6" style="display:none;">Save & Continue Later</button>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="form-step">
+        <div class="step-title">Step 7 of 8 – Emergency Contact</div>
+
+        <div class="section-box">
+          <div class="field-group">
+            <div class="field.half">
+              <label for="emergencyName">Name</label>
+              <input type="text" id="emergencyName" name="emergencyName" />
+            </div>
+            <div class="field.half">
+              <label for="emergencyPhone">Phone</label>
+              <input type="tel" id="emergencyPhone" name="emergencyPhone" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="emergencyRelationship">Relationship</label>
+              <input type="text" id="emergencyRelationship" name="emergencyRelationship" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="emergencyAddress">Address</label>
+              <input type="text" id="emergencyAddress" name="emergencyAddress" />
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="prev-btn">Back</button>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+
+        <div class="save-btn-container">
+          <button type="button" class="save-btn" id="saveBtn7" style="display:none;">Save & Continue Later</button>
+        </div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="form-step">
+        <div class="step-title">Step 8 of 8 – Disclosure & Signature</div>
+
+        <div class="section-box">
+          <p class="disclosure-text">
+            I declare, under penalty of perjury, that the foregoing is true and correct.
+            I understand that it is my responsibility to disclose, at any time during my
+            employment with Agency (Crowne Human Resources International Inc.), any
+            additional employment during contractual work. I understand that such work
+            must be authorized and if not disclosed, may cause for discipline,
+            including and up to termination.
+          </p>
+          <div class="field-group">
+            <div class="field">
+              <label><input type="checkbox" name="agreeDisclosure" required />
+                I agree to the above disclosure.</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field.half">
+              <label for="applicantName">Applicant Name</label>
+              <input type="text" id="applicantName" name="applicantName" required>
+            </div>
+            <div class="field.half">
+              <label for="applicationDate">Date</label>
+              <input type="date" id="applicationDate" name="applicationDate" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="prev-btn">Back</button>
+          <button type="submit" class="next-btn">Submit Application</button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+<script>
+  const steps = document.querySelectorAll(".form-step");
+  const nextBtns = document.querySelectorAll(".next-btn");
+  const prevBtns = document.querySelectorAll(".prev-btn");
+  const form = document.getElementById("applicationForm");
+  const topProgress = document.getElementById("topProgress");
+
+  const WEB_APP_URL = form.getAttribute("action");
+
+  let currentStep = 0;
+  let resumeToken = "";
+  let emailField = null;
+
+  const saveButtons = [
+    document.getElementById("saveBtn1"),
+    document.getElementById("saveBtn2"),
+    document.getElementById("saveBtn3"),
+    document.getElementById("saveBtn4"),
+    document.getElementById("saveBtn5"),
+    document.getElementById("saveBtn6"),
+    document.getElementById("saveBtn7"),
+  ];
+
+  function updateStep() {
+    steps.forEach((step, i) => {
+      step.classList.toggle("active", i === currentStep);
+    });
+
+    if (topProgress) {
+      topProgress.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+    }
+
+    const fullHeader = document.getElementById("fullHeader");
+    if (fullHeader) {
+      fullHeader.style.display = currentStep === 0 ? "block" : "none";
+    }
+
+    updateSaveButtonVisibility();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function updateSaveButtonVisibility() {
+    let emailValue = emailField ? emailField.value.trim() : "";
+    saveButtons.forEach((btn, index) => {
+      if (!btn) return;
+      if (index === currentStep && currentStep < steps.length - 1 && emailValue !== "") {
+        btn.style.display = "inline-block";
+      } else {
+        btn.style.display = "none";
+      }
+    });
+  }
+
+  // --------------------------
+  // SAVE PROGRESS - JSON POST
+  // --------------------------
+  async function saveProgress() {
+    const fd = new FormData(form);
+
+    // Required flags
+    fd.set("mode", "save");
+    fd.set("currentStep", currentStep);
+
+    // Add token if we already have one
+    if (resumeToken) {
+      fd.set("resumeToken", resumeToken);
+    }
+
+    try {
+      const response = await fetch(WEB_APP_URL, {
+        method: "POST",
+        body: fd
+      });
+
+      const data = await response.json();
+      console.log("Save Response:", data);
+
+      if (data && data.success) {
+        if (data.token) resumeToken = data.token;
+
+        alert("Your progress has been saved. A resume link was emailed to you.");
+      } else {
+        alert("Save error: " + (data.message || "Unknown error"));
+      }
+
+    } catch (err) {
+      console.error("Save failed:", err);
+      alert("Error saving your progress. Please try again.");
+    }
+  }
+
+  saveButtons.forEach((btn) => {
+    if (!btn) return;
+    btn.addEventListener("click", saveProgress);
+  });
+
+  // --------------------------
+  // STEP NAVIGATION
+  // --------------------------
+  nextBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        updateStep();
+      }
+    });
+  });
+
+  prevBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        updateStep();
+      }
+    });
+  });
+
+  // --------------------------
+  // SUBMIT APPLICATION
+  // --------------------------
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    const payload = {
+      mode: "submit",
+      data: data
+    };
+
+    try {
+      const response = await fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert("Your application has been submitted successfully.");
+        window.location.href = window.location.pathname;
+      } else {
+        alert("Submission failed: " + (result.message || "Unknown error"));
+        console.error(result);
+      }
+    } catch (err) {
+      alert(err);
+      alert("Submission error. Please try again.");
+      console.error(err);
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Application";
+  });
+
+  // --------------------------
+  // LOAD SAVED APPLICATION
+  // --------------------------
+  function loadSavedData(token) {
+    fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode: "resume",
+        token: token
+      })
+    })
+      .then((res) => res.json())
+      .then((result) => {
+        if (!result.success) {
+          alert("Resume link is invalid or expired.");
+          return;
+        }
+
+        resumeToken = token;
+
+        const saved = result.data || {};
+        const step = result.data.currentStep || 0;
+
+        for (let key in saved) {
+          const field = form.elements[key];
+          if (!field) continue;
+
+          if (field instanceof RadioNodeList) {
+            field.value = saved[key];
+          } else if (field.type === "checkbox") {
+            field.checked = saved[key] === "on" || saved[key] === true;
+          } else {
+            field.value = saved[key];
+          }
+        }
+
+        currentStep = step;
+        updateStep();
+      })
+      .catch((err) => {
+        console.error("Resume load failed", err);
+      });
+  }
+
+  // --------------------------
+  // INIT
+  // --------------------------
+  (function init() {
+    emailField = document.getElementById("email");
+    if (emailField) {
+      emailField.addEventListener("input", updateSaveButtonVisibility);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("resume");
+    if (token) {
+      loadSavedData(token);
+    } else {
+      updateStep();
+    }
+  })();
+</script>
+
+</body>
+</html>
+
